@@ -4,9 +4,10 @@ export default {
       "Access-Control-Allow-Origin": "*",
       "Content-Type": "application/json; charset=utf-8",
     };
-    const target = new URL(request.url).searchParams.get("url");
+    const raw = new URL(request.url).searchParams.get("url") || "";
+    const target = (raw.match(/https?:\/\/[^\s"'<>」]+/) || [])[0];
     if (!target) {
-      return new Response(JSON.stringify({ error: "url байхгүй" }), { status: 400, headers: cors });
+      return new Response(JSON.stringify({ error: "линк олдсонгүй" }), { status: 400, headers: cors });
     }
     try {
       const r = await fetch(target, {
